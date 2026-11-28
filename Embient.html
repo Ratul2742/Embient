@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratul Studio</title>
+<style>
+@font-face{font-family:"Archivo Wide";src:url(https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2) format("woff2");font-weight:300 600;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Onest";src:url(https://fonts.gstatic.com/s/onest/v11/gNMKW3F-SZuj7xmf-HY.woff2) format("woff2");font-weight:400 500;font-display:swap}
+:root{--deep:#121110;--dark:#1F1815;--accent:#5D3827;--soft:#C5794B;--light:#EDE3DA;
+--u:min(calc(100vw / 1440),calc(100vh / 810));--s:calc(100vw / 1440);--ease-out:cubic-bezier(.16,1,.3,1);--mb:0px;
+--art:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_b66e0e91-d128-4f2f-9076-3a6fee12924e.png&w=1024&q=85")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--deep);color:var(--light);overscroll-behavior:none}
+body{font-family:"Onest",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--deep)}
+.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center}
+.plate-s2{opacity:0}
+.cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.cam-on .cam{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(18,17,16,.72) 0%,rgba(18,17,16,.18) 22%,rgba(18,17,16,0) 40%,rgba(18,17,16,0) 75%,rgba(18,17,16,.35) 100%)}
+.fg{position:absolute;left:0;right:0;bottom:0;height:calc(810 * var(--s));overflow:hidden;pointer-events:none}
+.word{position:absolute;left:calc(-44 * var(--s));top:calc(452 * var(--s));font-family:"Archivo Wide",sans-serif;font-stretch:125%;font-weight:600;font-size:calc(340.6 * var(--s));line-height:1;letter-spacing:-.035em;color:var(--light);white-space:nowrap}
+.word span{display:inline-block;transform:scaleX(1.05);transform-origin:top left}
+.word i{display:inline-block;font-style:normal}
+.mounds{position:absolute;left:0;bottom:0;width:100%;height:calc(810 * var(--s) * .64 + var(--mb));object-fit:fill}
+.mound-l{clip-path:inset(0 50% 0 0)}
+.mound-r{clip-path:inset(0 0 0 50%)}
+.nav{position:absolute;top:0;left:0;right:0;height:calc(86 * var(--u));display:flex;justify-content:space-between;align-items:center;padding:0 calc(30 * var(--u)) 0 calc(26 * var(--u));z-index:5}
+.logo{display:block;width:max(40px,calc(52 * var(--u)))}
+.logo svg{display:block;width:100%;height:auto}
+.nav ul{position:absolute;left:calc(436 * var(--u));top:50%;transform:translateY(-50%);display:flex;gap:calc(80 * var(--u))}
+.nav li{overflow:hidden}
+.nav li a{display:inline-block;padding:6px 0;line-height:14px;font-size:max(11px,calc(12.5 * var(--u)));font-weight:500;letter-spacing:.02em;text-transform:uppercase;opacity:.92;transition:opacity .3s}
+.nav li a:hover{opacity:.6}
+.menu{width:max(28px,calc(32 * var(--u)));height:max(28px,calc(24 * var(--u)));display:flex;flex-direction:column;justify-content:center;gap:max(6px,calc(9 * var(--u)));background:none;border:0;cursor:pointer}
+.menu b{display:block;height:1.5px;background:var(--light)}
+.glyphs{position:absolute;left:calc(32 * var(--u));top:calc(211 * var(--u));display:flex;flex-direction:column;gap:calc(13.8 * var(--u));z-index:4;color:rgba(237,227,218,.8)}
+.glyphs svg{display:block;width:max(11px,calc(17 * var(--u)));height:auto}
+.sec{position:absolute;inset:0}
+.h1{pointer-events:none}
+.h1 a,.h1 h1,.h1 p{pointer-events:auto}
+.h1 h1{position:absolute;left:calc(38 * var(--u));top:calc(93 * var(--u));overflow:hidden;padding-bottom:.08em;font-family:"Archivo Wide",sans-serif;font-stretch:100%;font-weight:400;font-size:calc(48.4 * var(--u));line-height:1.2;letter-spacing:-.012em;word-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.h1 h1 span,.h1 .bd span{display:block}
+.h1 .bd{position:absolute;left:calc(1210 * var(--u));top:calc(99 * var(--u));width:calc(194 * var(--u));overflow:hidden;font-size:max(11px,calc(12.6 * var(--u)));line-height:1.36;color:rgba(237,227,218,.86)}
+.vcard{position:absolute;left:calc(92 * var(--u));top:calc(206 * var(--u));width:calc(164 * var(--u));height:calc(114 * var(--u));border:1px solid rgba(237,227,218,.18);background:#1f1815 var(--art) 100% 100%/200% 200%;overflow:hidden}
+.vcard::before{content:"";position:absolute;inset:0;background:rgba(18,17,16,.18)}
+.vcard svg{position:absolute;left:50%;top:50%;width:max(16px,calc(26 * var(--u)));height:auto;transform:translate(-50%,-50%)}
+.caps{position:absolute;left:0;right:0;bottom:calc(14 * var(--u));height:calc(40 * var(--u))}
+.cap{position:absolute;bottom:0;overflow:hidden}
+.mi{display:flex;align-items:center;gap:calc(14 * var(--u))}
+.mi em{font-style:normal;font-family:"Archivo Wide",sans-serif;font-stretch:104%;font-weight:300;font-size:calc(33.3 * var(--u));line-height:1}
+.mi span{border-left:1px solid rgba(237,227,218,.4);padding-left:calc(12 * var(--u));font-size:max(11px,calc(11.6 * var(--u)));line-height:1.3;color:rgba(237,227,218,.82)}
+.s2{pointer-events:none}
+.s2 .t,.s2 .pp,.s2 .ar,.s2 .card{opacity:0}
+.is-s2 .s2 .t,.is-s2 .s2 .pp,.is-s2 .s2 .ar,.is-s2 .s2 .card{opacity:1}
+.is-s2 .s2{pointer-events:auto}
+.is-s2 .plate-s2{opacity:1}
+.is-s2 .h1,.is-s2 .fg{opacity:0;visibility:hidden}
+.s2 .t{position:absolute;left:calc(74 * var(--u));top:calc(124 * var(--u));font-family:"Archivo Wide",sans-serif;font-stretch:90%;font-weight:400;font-size:calc(37.7 * var(--u));line-height:calc(43 * var(--u));text-transform:uppercase}
+.s2 .pp{position:absolute;left:calc(74 * var(--u));top:calc(289 * var(--u));width:calc(246 * var(--u));font-size:max(11px,calc(14.2 * var(--u)));line-height:1.5;color:rgba(237,227,218,.86)}
+.s2 .ar{position:absolute;left:calc(73 * var(--u));top:calc(472 * var(--u));width:max(24px,calc(26 * var(--u)));height:auto}
+.cards{position:absolute;left:calc(704 * var(--u));top:calc(480 * var(--u));display:flex;gap:calc(19 * var(--u))}
+.card{position:relative;display:block;width:calc(216 * var(--u));height:calc(246 * var(--u));background:#1f1815;border:1px solid rgba(237,227,218,.12);overflow:hidden}
+.card .img{position:absolute;inset:0;background:var(--art);background-size:200% 200%;transition:transform .9s var(--ease-out)}
+.card:hover .img{transform:scale(1.05)}
+.card .img{background-position:0 0}
+.card:nth-child(2) .img{background-position:100% 0}
+.card:nth-child(3) .img{background-position:0 100%}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(18,17,16,0) 55%,rgba(18,17,16,.55) 100%)}
+.card b{position:absolute;z-index:1;left:calc(16 * var(--u));bottom:calc(14 * var(--u));font-size:max(11px,calc(16.5 * var(--u)));font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.pre .nav li a,.pre .menu,.pre .fg,.pre .glyphs,.pre .h1{opacity:0}
+.pre .plate-h1{transform:scale(1.3)}
+.rm .card .img{transition:none}
+
+@media (max-width:820px),(max-aspect-ratio:1/1){
+:root{--u:calc(100vw / 390);--t:min(26px,6.4vw);--mb:96px}
+.nav{height:auto;padding:16px 18px 0;flex-wrap:wrap}
+.logo{width:42px}
+.menu{width:30px;height:28px;gap:7px}
+.nav ul{position:static;transform:none;order:3;width:100%;justify-content:space-between;gap:8px;margin-top:4px}
+.nav li a{font-size:11px}
+.shade{background:linear-gradient(to bottom,rgba(18,17,16,.9) 0%,rgba(18,17,16,.62) 30%,rgba(18,17,16,.25) 48%,rgba(18,17,16,0) 60%,rgba(18,17,16,.45) 100%)}
+.h1 h1{left:18px;right:18px;top:118px;white-space:normal;font-size:var(--t);line-height:1.2}
+.h1 .bd{left:18px;top:calc(118px + 3 * 1.2 * var(--t) + 14px);width:min(300px,60vw);font-size:12.5px}
+.vcard{left:auto;right:18px;top:calc(118px + 3 * 1.2 * var(--t) + 14px);width:min(120px,26vw);height:min(84px,18vw)}
+.glyphs{flex-direction:row;left:18px;top:94px;gap:12px}
+.glyphs svg{width:13px}
+.caps{left:18px;right:18px;bottom:16px;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cap{position:static;left:auto!important}
+.mi{gap:10px}
+.mi em{font-size:22px}
+.mi span{font-size:11px;padding-left:10px}
+.fg{height:calc(100vw * 810 / 1440 + 192px)}
+.s2 .t{left:18px;top:118px;font-size:min(24px,6vw);line-height:1.28}
+.s2 .pp{left:18px;top:calc(118px + 3 * 1.28 * min(24px,6vw) + 14px);width:min(330px,calc(100vw - 36px));font-size:12.5px}
+.cards{left:18px;top:auto;bottom:20px;gap:8px}
+.card{width:calc((100vw - 52px) / 3);height:auto;aspect-ratio:216/246}
+.card b{font-size:11px;left:10px;bottom:10px}
+.s2 .ar{top:auto;left:18px;bottom:calc(20px + (100vw - 52px) / 3 * 246 / 216 + 14px)}
+}
+@media (min-width:600px) and (max-aspect-ratio:1/1){
+:root{--u:calc(100vw / 760);--t:min(40px,5.4vw);--mb:76px}
+.nav ul{position:absolute;left:50%;top:43px;transform:translateX(-50%);width:auto;order:0;justify-content:center;gap:36px;margin:0}
+.nav li a{font-size:12px}
+.h1 h1{top:130px}
+.h1 .bd{font-size:14px;width:300px;top:calc(130px + 3 * 1.2 * var(--t) + 14px)}
+.vcard{width:200px;height:140px;top:calc(130px + 3 * 1.2 * var(--t) + 14px)}
+.caps{grid-template-columns:repeat(4,1fr)}
+.fg{height:calc(100vw * 810 / 1440 + 152px)}
+.s2 .t{font-size:min(34px,4.6vw)}
+.s2 .pp{top:calc(118px + 3 * 1.28 * min(34px,4.6vw) + 14px)}
+.cards{gap:14px}
+.card{width:calc((100vw - 92px) / 3)}
+.s2 .ar{bottom:calc(20px + (100vw - 92px) / 3 * 246 / 216 + 14px)}
+}
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+:root{--u:calc(100vh / 470);--mb:36px}
+.nav{height:auto;padding:10px 18px 0;flex-wrap:nowrap}
+.nav ul{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:auto;order:0;gap:22px;margin:0;justify-content:center}
+.h1 h1{left:18px;top:60px;width:58vw;right:auto;white-space:normal;font-size:clamp(15px,2.6vw,22px)}
+.h1 .bd{left:auto;right:18px;top:60px;font-size:11px;width:30vw}
+.vcard,.glyphs,.s2 .ar{display:none}
+.caps{left:18px;right:18px;bottom:8px;height:auto;grid-template-columns:repeat(4,1fr);gap:8px}
+.fg{height:calc(100vw * 810 / 1440 + 36px)}
+.s2 .t{left:18px;top:60px;font-size:clamp(15px,2.6vw,22px);line-height:1.25}
+.s2 .pp{left:18px;top:calc(60px + 3 * 1.25 * clamp(15px,2.6vw,22px) + 10px);width:40vw;font-size:11px}
+.cards{left:auto;right:18px;top:auto;bottom:14px;gap:8px}
+.card{width:min(150px,15vw);height:auto;aspect-ratio:216/246}
+}
+</style>
+</head>
+<body>
+<main class="stage pre" id="stage">
+<img class="plate plate-h1" id="ph" alt="" fetchpriority="high" decoding="async" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061107_c3030a30-c49e-4b74-be3f-c8a0750c193b.png&w=1344&q=85">
+<img class="plate plate-s2" id="p2" alt="" decoding="async" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061140_af2262a5-c52c-472a-be3c-ccfbdf621c3a.png&w=1344&q=85">
+<canvas class="cam" id="cam" width="1280" height="720"></canvas>
+<div class="shade"></div>
+
+<div class="fg" id="fg">
+<div class="word" id="word"><span><i>R</i><i>A</i><i>T</i><i>U</i><i>L</i></span></div>  <img class="mounds mound-l" id="ml" alt="">
+  <img class="mounds mound-r" id="mr" alt="">
+</div>
+
+<header class="nav">
+  <a class="logo" href="#" aria-label="Embers Foundry home">
+    <svg viewBox="0 0 56 56" fill="none" stroke="#EDE3DA" stroke-width="1.6">
+      <circle cx="28" cy="28" r="26"/>
+      <circle cx="28" cy="28" r="21" stroke-width=".8" stroke-dasharray="1.5 3"/>
+      <path d="M28 12c1 6 7 9 7 16a7 7 0 0 1-14 0c0-3 2-5 3.5-7 .5 2 1.5 3 2.5 3 1-3 .5-8 1-12z" fill="#EDE3DA" stroke="none"/>
+      <path d="M17 41h22M20 45h16" stroke-linecap="round"/>
+    </svg>
+  </a>
+  <ul id="links">
+    <li><a href="#">Forges</a></li><li><a href="#">Halls</a></li><li><a href="#">Relics</a></li><li><a href="#">Braziers</a></li><li><a href="#">Ashes</a></li>
+  </ul>
+  <button class="menu" id="menu" aria-label="Menu"><b></b><b></b></button>
+</header>
+
+<div class="glyphs" id="glyphs">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 1v14M4.5 5h7"/></svg>
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 1.5 14.5 8 8 14.5 1.5 8z"/></svg>
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 2v12M2 8h12"/></svg>
+  <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="1.2"/><circle cx="8" cy="2.5" r="1.1"/><circle cx="8" cy="13.5" r="1.1"/><circle cx="2.5" cy="8" r="1.1"/><circle cx="13.5" cy="8" r="1.1"/></svg>
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13"/></svg>
+  <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/></svg>
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 2 14.5 13.5h-13zM5.5 10h5"/></svg>
+</div>
+
+<section class="sec h1" id="h1">
+  <h1 id="title"><span>Independent Digital Studio.</span></h1>
+  <p class="bd" id="body"><span>Good design is more than what you see. It is how an experience makes you feelan.</span></p>
+  <a class="vcard" id="vcard" href="#" aria-label="Play film">
+    <svg viewBox="0 0 24 24" fill="none"><path id="play" d="M7 4 19 12 7 20z" stroke="#EDE3DA" stroke-width="1.4"/></svg>
+  </a>
+  <div class="caps" id="caps">
+    <div class="cap" style="left:calc(37 * var(--u))"><div class="mi"><em>01</em><span>CREATIVE DESIGN<br>Distinctive Visual Experiences, Modern Purpose.</span></div></div>
+    <div class="cap" style="left:calc(411 * var(--u))"><div class="mi"><em>02</em><span>Modern development<br>Responsive Digital Solution</span></div></div>
+    <div class="cap" style="left:calc(786 * var(--u))"><div class="mi"><em>03</em><span>Global reach<br>Worldwide Project Opportunities</span></div></div>
+    <div class="cap" style="left:calc(1173 * var(--u))"><div class="mi"><em>04</em><span>The forge lives<br>in what we build.</span></div></div>
+  </div>
+</section>
+
+<section class="sec s2" id="s2">
+  <h2 class="t" id="s2t">Unveiling<br>deep halls<br>of the forge.</h2>
+  <p class="pp" id="s2p">Step into the heart of the foundry, where stone and fire work together. Here, ancient craftsmanship meets enduring purpose, and every corner holds a story of resilience, skill and the timeless pursuit of something lasting.</p>
+  <svg class="ar" id="s2a" viewBox="0 0 26 26" fill="none" stroke="#EDE3DA" stroke-width="1.5"><path d="M3 23 23 3M8 3h15v15"/></svg>
+  <div class="cards">
+    <a class="card" href="#"><span class="img"></span><b>Exploring</b></a>
+    <a class="card" href="#"><span class="img"></span><b>Exploring</b></a>
+    <a class="card" href="#"><span class="img"></span><b>Exploring</b></a>
+  </div>
+</section>
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'), ph=$('#ph'), p2=$('#p2'), cam=$('#cam'), ctx=cam.getContext('2d');
+const ml=$('#ml'), mr=$('#mr'), fg=$('#fg'), word=$('#word');
+const letters=$$('.word i'), links=$$('#links li a'), menu=$('#menu'), glyphs=$('#glyphs');
+const titleIn=$('#title span'), bodyIn=$('#body span'), vcard=$('#vcard'), play=$('#play');
+const capRows=$$('.mi');
+const s2els={title:$('#s2t'),para:$('#s2p'),arrow:$('#s2a'),c1:$$('.card')[0],c2:$$('.card')[1],c3:$$('.card')[2]};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const QOUT='cubic-bezier(.25,1,.5,1)',COUT='cubic-bezier(.33,1,.68,1)',CIN='cubic-bezier(.32,0,.67,0)';
+const MOUNDS='https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_071757_11ac0e5d-35f5-4e49-bdab-2cee6a7a2ae3.png&w=1344&q=85';
+const VID='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261123_061238_19527355-b1cd-46dc-b72e-6eb7e0efd788.mp4';
+
+/* ---------- 5. mounds clean-up ---------- */
+const moundsReady=new Promise(resolve=>{
+  const done=()=>resolve();
+  const im=new Image(); im.crossOrigin='anonymous';
+  im.onload=()=>{try{
+    const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight;
+    const x=c.getContext('2d'); x.drawImage(im,0,0);
+    const d=x.getImageData(0,0,c.width,c.height), a=d.data;
+    const sm=(e0,e1,v)=>{const t=Math.min(1,Math.max(0,(v-e0)/(e1-e0)));return t*t*(3-2*t)};
+    for(let i=0;i<a.length;i+=4){
+      if(!a[i+3])continue;
+      const m=Math.max(a[i],a[i+2]), dd=(a[i+1]-m)/255;
+      if(dd>0){a[i+3]=Math.round(a[i+3]*(1-sm(.10,.38,dd)));a[i+1]=Math.min(a[i+1],m*.96)}
+    }
+    x.putImageData(d,0,0);
+    c.toBlob(b=>{try{
+      const url=URL.createObjectURL(b); ml.src=url; mr.src=url;
+      Promise.all([ml.decode(),mr.decode()]).then(done,done);
+    }catch(e){done()}});
+  }catch(e){fallback()}};
+  const fallback=()=>{ml.src=MOUNDS;mr.src=MOUNDS;done()};
+  im.onerror=fallback; im.src=MOUNDS;
+});
+
+/* ---------- 6. camera frame cache ---------- */
+let frames=[], cacheReady=false, bitmaps=new Map(), loading=new Set(), curIdx=0, dirn=1, camToken=0;
+function drawIdx(idx){
+  for(let k=idx;k>=0;k--){const b=bitmaps.get(k);if(b){ctx.drawImage(b,0,0,1280,720);return}}
+  for(let k=idx+1;k<frames.length;k++){const b=bitmaps.get(k);if(b){ctx.drawImage(b,0,0,1280,720);return}}
+}
+function loadBitmap(i){
+  if(i<0||i>=frames.length||bitmaps.has(i)||loading.has(i)||loading.size>=4)return;
+  loading.add(i);
+  createImageBitmap(frames[i]).then(b=>{loading.delete(i);bitmaps.set(i,b);if(i===curIdx)drawIdx(curIdx);pump()},()=>loading.delete(i));
+}
+function pump(){for(let k=0;k<=6;k++)loadBitmap(curIdx+k*dirn)}
+function scrub(p,d){
+  if(!frames.length)return;
+  curIdx=Math.round(p*(frames.length-1)); dirn=d||dirn;
+  pump(); drawIdx(curIdx);
+  if(bitmaps.size>24)for(const [k,b] of bitmaps)if(Math.abs(k-curIdx)>10){b.close();bitmaps.delete(k)}
+}
+function parseMp4(buf){
+  const dv=new DataView(buf),u32=o=>dv.getUint32(o),u8=o=>dv.getUint8(o);
+  const ty=o=>String.fromCharCode(u8(o),u8(o+1),u8(o+2),u8(o+3));
+  const kids=(s,e)=>{const out=[];let o=s;while(o+8<=e){let sz=u32(o);const t=ty(o+4);let hs=8;
+    if(sz===1){sz=Number(dv.getBigUint64(o+8));hs=16}else if(sz===0)sz=e-o;if(sz<8)break;
+    out.push({t,s:o,e:o+sz,d:o+hs});o+=sz}return out};
+  const get=(arr,t)=>arr.find(b=>b.t===t);
+  const moov=get(kids(0,buf.byteLength),'moov');
+  for(const trak of kids(moov.d,moov.e).filter(b=>b.t==='trak')){
+    const mdia=get(kids(trak.d,trak.e),'mdia'); if(!mdia)continue;
+    const mk=kids(mdia.d,mdia.e), mdhd=get(mk,'mdhd'), minf=get(mk,'minf'); if(!minf)continue;
+    const stbl=get(kids(minf.d,minf.e),'stbl'); if(!stbl)continue;
+    const sk=kids(stbl.d,stbl.e), stsd=get(sk,'stsd'); if(!stsd)continue;
+    const entry=kids(stsd.d+8,stsd.e)[0]; if(!entry||!/^avc[13]$/.test(entry.t))continue;
+    const avcC=get(kids(entry.s+86,entry.e),'avcC'); if(!avcC)continue;
+    const desc=new Uint8Array(buf.slice(avcC.d,avcC.e));
+    const hex=n=>n.toString(16).padStart(2,'0');
+    const codec='avc1.'+hex(desc[1])+hex(desc[2])+hex(desc[3]);
+    const ts=u32(mdhd.d+(u8(mdhd.d)===1?20:12));
+    const stszB=get(sk,'stsz'),stscB=get(sk,'stsc'),stcoB=get(sk,'stco'),co64B=get(sk,'co64'),stssB=get(sk,'stss'),sttsB=get(sk,'stts'),cttsB=get(sk,'ctts');
+    const n=u32(stszB.d+8), sizes=[]; const fixed=u32(stszB.d+4);
+    for(let i=0;i<n;i++)sizes.push(fixed||u32(stszB.d+12+i*4));
+    const nsc=u32(stscB.d+4), sc=[];
+    for(let i=0;i<nsc;i++)sc.push([u32(stscB.d+8+i*12),u32(stscB.d+12+i*12)]);
+    const co=[]; if(stcoB){const c=u32(stcoB.d+4);for(let i=0;i<c;i++)co.push(u32(stcoB.d+8+i*4))}
+    else{const c=u32(co64B.d+4);for(let i=0;i<c;i++)co.push(Number(dv.getBigUint64(co64B.d+8+i*8)))}
+    const offs=[]; let si=0;
+    for(let c=0;c<co.length;c++){
+      let spc=sc[0][1]; for(const e of sc)if(e[0]<=c+1)spc=e[1];
+      let o=co[c]; for(let k=0;k<spc&&si<n;k++,si++){offs.push(o);o+=sizes[si]}
+    }
+    const sync=new Set(); if(stssB){const c=u32(stssB.d+4);for(let i=0;i<c;i++)sync.add(u32(stssB.d+8+i*4)-1)}
+    const dts=[]; {let t=0;const c=u32(sttsB.d+4);for(let i=0;i<c;i++){const cnt=u32(sttsB.d+8+i*8),dl=u32(sttsB.d+12+i*8);for(let k=0;k<cnt;k++){dts.push(t);t+=dl}}}
+    const off=new Array(n).fill(0); if(cttsB){let j=0;const c=u32(cttsB.d+4);for(let i=0;i<c;i++){const cnt=u32(cttsB.d+8+i*8),v=dv.getInt32(cttsB.d+12+i*8);for(let k=0;k<cnt&&j<n;k++)off[j++]=v}}
+    const samples=[]; for(let i=0;i<n;i++)samples.push({o:offs[i],z:sizes[i],key:!stssB||sync.has(i),ts:Math.round((dts[i]+off[i])*1e6/ts)});
+    const w=dv.getUint16(entry.s+8+24),h=dv.getUint16(entry.s+8+26);
+    return {desc,codec,samples,w,h};
+  }
+  throw new Error('no avc track');
+}
+async function cacheWebCodecs(){
+  const buf=await (await fetch(VID,{mode:'cors'})).arrayBuffer();
+  const m=parseMp4(buf);
+  const cv=document.createElement('canvas'); cv.width=1280; cv.height=720; const cx=cv.getContext('2d');
+  const out=[];
+  const dec=new VideoDecoder({output:f=>{cx.drawImage(f,0,0,1280,720);const ts=f.timestamp;f.close();
+    out.push(new Promise(r=>cv.toBlob(b=>r({ts,b}),'image/jpeg',.86)))},error:e=>{throw e}});
+  dec.configure({codec:m.codec,description:m.desc,codedWidth:m.w,codedHeight:m.h});
+  for(const s of m.samples)dec.decode(new EncodedVideoChunk({type:s.key?'key':'delta',timestamp:s.ts,data:new Uint8Array(buf,s.o,s.z)}));
+  await dec.flush(); dec.close();
+  const all=await Promise.all(out);
+  return all.sort((a,b)=>a.ts-b.ts).map(x=>x.b);
+}
+function cacheFallback(){
+  return new Promise((resolve,reject)=>{
+    const v=document.createElement('video'); v.muted=true; v.playsInline=true; v.crossOrigin='anonymous'; v.src=VID;
+    const cv=document.createElement('canvas'); cv.width=1280; cv.height=720; const cx=cv.getContext('2d');
+    const got=[]; let idx=0;
+    if(!v.requestVideoFrameCallback)return reject(new Error('no rvfc'));
+    const tick=()=>{cx.drawImage(v,0,0,1280,720);const i=idx++;got.push(new Promise(r=>cv.toBlob(b=>r({i,b}),'image/jpeg',.86)));v.requestVideoFrameCallback(tick)};
+    v.onended=async()=>{const a=await Promise.all(got);resolve(a.sort((x,y)=>x.i-y.i).map(x=>x.b))};
+    v.onerror=reject;
+    v.play().then(()=>v.requestVideoFrameCallback(tick),reject);
+  });
+}
+async function buildCache(){
+  let list=null;
+  try{if(window.VideoDecoder&&window.EncodedVideoChunk)list=await cacheWebCodecs()}catch(e){list=null}
+  if(!list||list.length<=20){try{list=await cacheFallback()}catch(e){list=null}}
+  if(list&&list.length>20){frames=list;cacheReady=true;curIdx=0;dirn=1;pump();
+    for(let k=1;k<=6;k++)loadBitmap(frames.length-k)}
+}
+setTimeout(buildCache,1200);
+
+function runCamera(fwd,delay,dur){
+  const tok=++camToken;
+  if(!cacheReady||RM){
+    const a=p2.animate([{opacity:fwd?0:1},{opacity:fwd?1:0}],{delay,duration:dur,easing:COUT,fill:'both'});
+    a.onfinish=()=>{if(tok===camToken){p2.style.opacity=fwd?1:0}};
+    return;
+  }
+  setTimeout(()=>{
+    if(tok!==camToken)return;
+    scrub(fwd?0:1,fwd?1:-1);
+    stage.classList.add('cam-on');
+    const t0=performance.now();
+    const step=now=>{
+      if(tok!==camToken)return;
+      const x=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-x,3), p=fwd?e:1-e;
+      scrub(p,fwd?1:-1);
+      if(x<1)requestAnimationFrame(step);
+      else{p2.style.opacity=fwd?1:0;if(!fwd)stage.classList.remove('cam-on')}
+    };
+    requestAnimationFrame(step);
+  },delay);
+}
+
+/* ---------- animation helpers ---------- */
+const settle=()=>{document.getAnimations().forEach(a=>{
+  if(typeof CSSTransition!=='undefined'&&a instanceof CSSTransition)return;
+  const t=a.effect&&a.effect.target; if(!t||!stage.contains(t))return;
+  try{a.commitStyles()}catch(e){} a.cancel()})};
+const anim=(el,f,t,delay,dur,ease)=>el.animate([f,t],{delay,duration:dur,easing:ease,fill:'both'});
+
+function entrance(base,full){
+  if(full){
+    anim(ph,{transform:'scale(1.3)'},{transform:'none'},base,1350,QOUT);
+    links.forEach((a,i)=>anim(a,{transform:'translateY(-110%)'},{transform:'none'},base+100*(i+1),300,COUT));
+    anim(menu,{opacity:0},{opacity:1},base+530,200,'linear');
+    anim(glyphs,{opacity:0,transform:'translateX(10px)'},{opacity:1,transform:'none'},base+600,400,COUT);
+  }
+  anim(mr,{transform:'translateX(45%)'},{transform:'none'},base,1700,QOUT);
+  anim(ml,{transform:'translateX(-45%)'},{transform:'none'},base+40,1700,QOUT);
+  anim(titleIn,{transform:'translateY(-100%)'},{transform:'none'},base+390,950,COUT);
+  anim(bodyIn,{transform:'translateY(100%)'},{transform:'none'},base+450,900,COUT);
+  anim(vcard,{opacity:0},{opacity:1},base+570,260,'linear');
+  const lag=[0,100,270,240,200,370];
+  letters.forEach((l,i)=>anim(l,{opacity:0,transform:'translateY(.06em)'},{opacity:1,transform:'none'},base+630+lag[i],450,COUT));
+  anim(play,{opacity:0},{opacity:1},base+970,230,'linear');
+  [730,870,970,1000].forEach((d,i)=>anim(capRows[i],{transform:'translateY(100%)'},{transform:'none'},base+d,220,COUT));
+}
+
+function heroOut(){
+  const D=fg.getBoundingClientRect().bottom-word.getBoundingClientRect().top+8;
+  anim(titleIn,{transform:'none'},{transform:'translateY(-100%)'},0,280,CIN);
+  anim(bodyIn,{transform:'none'},{transform:'translateY(100%)'},50,250,CIN);
+  capRows.forEach((r,i)=>anim(r,{transform:'none'},{transform:'translateY(100%)'},i*20,260,CIN));
+  anim(vcard,{opacity:1},{opacity:0},350,130,'linear');
+  letters.forEach((l,i)=>anim(l,{transform:'none'},{transform:`translateY(${D}px)`},i*65,450,CIN));
+  anim(ml,{transform:'none'},{transform:'translateX(-51%)'},20,560,CIN);
+  anim(mr,{transform:'none'},{transform:'translateX(51%)'},150,450,CIN);
+}
+
+function f(t){return t<0.47?1-1.506*t:0.293*Math.exp(-(t-0.47)/0.232)}
+function curve(back){
+  const H=innerHeight,kf=[];
+  for(let k=0;k<=54;k++){
+    const t=k/54*1.8; let fr=k===54?0:f(t);
+    const frac=back?1-fr:fr;
+    kf.push({transform:`translateY(${frac*H}px)`,opacity:1});
+  }
+  return kf;
+}
+function s2Run(el,delay,back){return el.animate(curve(back),{delay,duration:1800,easing:'linear',fill:'both'})}
+
+/* ---------- state machine ---------- */
+let state=0, locked=true;
+function toS2(){
+  locked=true; settle(); camToken++;
+  if(RM){stage.classList.add('is-s2');p2.style.opacity=1;state=1;locked=false;return}
+  heroOut();
+  const B=180;
+  s2Run(s2els.title,B,false);
+  s2Run(s2els.para,B+100,false); s2Run(s2els.arrow,B+100,false);
+  s2Run(s2els.c1,B,false); s2Run(s2els.c2,B+150,false); s2Run(s2els.c3,B+300,false);
+  runCamera(true,550,1700);
+  setTimeout(()=>{stage.classList.add('is-s2');state=1;locked=false},2300);
+}
+function toHero(){
+  locked=true; settle(); camToken++;
+  stage.classList.remove('is-s2');
+  if(RM){p2.style.opacity=0;stage.classList.remove('cam-on');state=0;locked=false;return}
+  s2Run(s2els.title,100,true);
+  s2Run(s2els.para,0,true); s2Run(s2els.arrow,0,true);
+  s2Run(s2els.c1,300,true); s2Run(s2els.c2,150,true); s2Run(s2els.c3,0,true);
+  runCamera(false,200,1700);
+  entrance(800,false);
+  setTimeout(()=>{state=0;locked=false},2300);
+}
+const go=dir=>{if(locked)return;if(dir>0&&state===0)toS2();else if(dir<0&&state===1)toHero()};
+addEventListener('wheel',e=>{e.preventDefault();if(Math.abs(e.deltaY)>4)go(e.deltaY>0?1:-1)},{passive:false});
+let ty=null;
+addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{e.preventDefault();if(ty===null)return;const d=ty-e.touches[0].clientY;if(Math.abs(d)>30){ty=null;go(d>0?1:-1)}},{passive:false});
+addEventListener('keydown',e=>{
+  if(['ArrowDown','PageDown',' ','Spacebar'].includes(e.key)){e.preventDefault();go(1)}
+  else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+});
+$$('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+/* ---------- 7. load sequence ---------- */
+let started=false;
+function start(){
+  if(started)return; started=true;
+  if(RM){stage.classList.remove('pre');stage.classList.add('rm');locked=false;return}
+  entrance(0,true);
+  stage.classList.remove('pre');
+  setTimeout(()=>{locked=false},1450);
+}
+const fontsReady=Promise.all([
+  document.fonts.load('600 100px "Archivo Wide"'),document.fonts.load('400 20px "Archivo Wide"'),
+  document.fonts.load('300 20px "Archivo Wide"'),document.fonts.load('400 14px "Onest"'),document.fonts.ready
+]).catch(()=>{});
+const plateReady=ph.decode?ph.decode().catch(()=>{}):Promise.resolve();
+Promise.all([fontsReady,plateReady,moundsReady]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(start)));
+setTimeout(start,2500);
+})();
+</script>
+</body>
+</html>
